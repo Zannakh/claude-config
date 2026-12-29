@@ -9,6 +9,7 @@ Mi configuración de Claude Code: reglas globales, subagentes, permisos y un rev
 | `agents/probador.md` | Subagente que ejecuta y comprueba cambios |
 | `agents/revisor.md` | Subagente que busca errores y problemas de seguridad, sin editar |
 | `herramientas/revisar_skill.py` | Revisa una skill descargada sin ejecutarla |
+| `reglas/claude_code.yar` | Reglas propias para SkillSpector, de NVIDIA |
 | `nube/setup.sh` | Carga las reglas, los subagentes y el revisor en la nube |
 
 ## Instalar en Windows
@@ -36,6 +37,17 @@ Requiere Python 3.9 o superior, sin dependencias.
 python "$HOME\claude-config\herramientas\revisar_skill.py" ruta\de\la\skill
 ```
 
-ALTO significa "lee esa línea", no "es malware". Un resultado limpio **no garantiza** que sea segura: no detecta instrucciones maliciosas escritas en lenguaje normal. Lee siempre `SKILL.md` y los scripts. Como segunda opinión sirve [SkillSpector](https://github.com/NVIDIA/SkillSpector), de NVIDIA.
+ALTO significa "lee esa línea", no "es malware". Un resultado limpio **no garantiza** que sea segura: no detecta instrucciones maliciosas escritas en lenguaje normal. Lee siempre `SKILL.md` y los scripts.
+
+### Segunda opinión con SkillSpector
+
+[SkillSpector](https://github.com/NVIDIA/SkillSpector) analiza el flujo del código y las dependencias. Se usa con las reglas de este repo, sin modificarlo:
+
+```powershell
+uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
+skillspector scan ruta\de\la\skill --no-llm --yara-rules-dir "$HOME\claude-config\reglas"
+```
+
+Lee los hallazgos, no solo el veredicto: puede decir SAFE y aun así mostrar un hallazgo HIGH. Sin `--no-llm`, envía el contenido de los archivos al proveedor de IA configurado.
 
 Pruebas: `python -m unittest discover pruebas`

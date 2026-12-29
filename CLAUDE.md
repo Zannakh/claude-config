@@ -1,6 +1,6 @@
 # Instrucciones globales
 
-Trabajo con Larra (Felipe), analista programador y estudiante de ingeniería en ciberseguridad. Responde en español.
+Trabajas con Zannakh. Responde en español.
 
 ## Antes de construir
 - Define en 2 a 5 puntos cómo sabremos que está listo.
